@@ -92,10 +92,12 @@ impl AppState {
                 };
                 // No silenciar el Result de `place`: si la celda está ocupada o
                 // fuera de rango, el diagnóstico se propaga al log compartido
-                // y la colocación no se cuenta en la receta. Durante la
-                // preparación `log_buffer` aún no se ha creado (se crea en
-                // `start_simulation`), así que se inicializa de forma perezosa
-                // en el primer diagnóstico para que no se descarte.
+                // y la colocación no se cuenta en la receta. `log_buffer` se
+                // inicializa de forma perezosa en el primer diagnóstico durante
+                // la preparación (aquí, con `get_or_insert_with`) para que no
+                // se descarte; `start_simulation` lo reutiliza si ya existe en
+                // lugar de sobrescribirlo, de modo que los diagnósticos de
+                // preparación sobreviven al pulsar Play.
                 match prep_state.place(session, &species.name, x, y) {
                     Ok(_id) => {}
                     Err(diagnostic) => {
@@ -257,9 +259,15 @@ impl AppState {
         sim.set_rng_seed(prep.recipe.seed);
 
         // Conectar el puerto de salida al log_buffer compartido.
-        let buffer = Rc::new(RefCell::new(LogBuffer::with_capacity(4096)));
-        sim.world.set_output(Box::new(LogPort(Rc::clone(&buffer))));
-        self.log_buffer = Some(buffer);
+        // Reutilizar el buffer existente si ya hay uno (p. ej. diagnósticos
+        // guardados durante la preparación mediante `Msg::PrepPlace`) en lugar
+        // de sobrescribirlo: al pulsar Play los diagnósticos de preparación
+        // deben conservarse en el log compartido. Solo se crea uno nuevo cuando
+        // aún no existe.
+        let buffer = self
+            .log_buffer
+            .get_or_insert_with(|| Rc::new(RefCell::new(LogBuffer::with_capacity(4096))));
+        sim.world.set_output(Box::new(LogPort(Rc::clone(buffer))));
         self.sim = Some(sim);
     }
 }

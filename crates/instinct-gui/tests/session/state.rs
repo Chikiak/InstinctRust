@@ -200,3 +200,115 @@ fn t6_prep_place_err_no_incrementa_y_guarda_diagnostico() {
         "los dos diagnósticos deben tener contexto distintivo (ocupada vs fuera de rango)"
     );
 }
+
+/// T7: los diagnósticos de preparación sobreviven a `start_simulation`.
+/// `PrepEnter` no crea ni limpia `log_buffer`; `PrepPlace` inválido lo inicializa
+/// de forma perezosa con un diagnóstico `Load`; `TickPlay` / `start_simulation`
+/// debe REUTILIZAR el buffer existente (conservar el diagnóstico) en lugar de
+/// sobrescribirlo; y reentrar con `PrepEnter` no lo limpia.
+/// Falla antes del arreglo de `start_simulation` (sobrescribe `log_buffer` con
+/// un buffer vacío al pulsar Play) y pasa después (`get_or_insert_with`).
+#[test]
+fn t7_prep_diagnosticos_sobreviven_a_start_simulation() {
+    let session = LoadedSession::new(&examples_root());
+    let prep_map_idx = session
+        .maps()
+        .iter()
+        .position(|m| m.name == "Plain with rocks")
+        .expect("mapa 'Plain with rocks' debe estar cargado en la sesión");
+    let species_idx = session
+        .species_names()
+        .iter()
+        .position(|n| *n == "Dwarf")
+        .expect("especie 'Dwarf' debe estar en la sesión");
+
+    let mut state = AppState {
+        selected: None,
+        session: Some(session),
+        prep_state: None,
+        prep_selected_species: 0,
+        time: Default::default(),
+        sim: None,
+        log_buffer: None,
+        last_events: Vec::new(),
+    };
+
+    // Entrar en preparación: PrepEnter no toca log_buffer.
+    state.update(Msg::PrepEnter(prep_map_idx));
+    assert!(state.prep_state.is_some());
+    assert!(state.log_buffer.is_none(), "PrepEnter no crea log_buffer");
+
+    // Colocación inválida: celda ocupada (3, 1) por roca del mapa.
+    state.update(Msg::PrepPlace(species_idx, 3, 1));
+    {
+        let buffer = state
+            .log_buffer
+            .as_ref()
+            .expect("PrepPlace inválido inicializa log_buffer de forma perezosa");
+        let borrow = buffer.borrow();
+        let entries = borrow.entries();
+        assert_eq!(
+            entries.len(),
+            1,
+            "el primer PrepPlace inválido deja exactamente un diagnóstico"
+        );
+        assert_eq!(
+            entries[0].kind,
+            LogEntryKind::Load,
+            "el diagnóstico de preparación es de tipo Load"
+        );
+        assert!(
+            entries[0].line.contains("(3,1)") && entries[0].line.contains("occupied"),
+            "el diagnóstico nombra la celda (3,1) y el motivo (ocupada): {}",
+            entries[0].line
+        );
+    }
+
+    // Play: start_simulation debe reutilizar log_buffer, no borrar el diagnóstico.
+    state.update(Msg::TickPlay);
+    assert!(state.sim.is_some(), "TickPlay arranca la simulación");
+    {
+        let buffer = state
+            .log_buffer
+            .as_ref()
+            .expect("start_simulation reutiliza log_buffer y conserva diagnósticos de prep");
+        let borrow = buffer.borrow();
+        let entries = borrow.entries();
+        assert_eq!(
+            entries.len(),
+            1,
+            "start_simulation no debe sobrescribir log_buffer con uno vacío"
+        );
+        assert_eq!(
+            entries[0].kind,
+            LogEntryKind::Load,
+            "el diagnóstico de prep conserva su tipo Load tras Play"
+        );
+        assert!(
+            entries[0].line.contains("(3,1)") && entries[0].line.contains("occupied"),
+            "el diagnóstico de prep conserva su contenido tras Play: {}",
+            entries[0].line
+        );
+    }
+
+    // Reentrar con PrepEnter no limpia log_buffer.
+    state.update(Msg::PrepEnter(prep_map_idx));
+    {
+        let buffer = state
+            .log_buffer
+            .as_ref()
+            .expect("PrepEnter no limpia log_buffer al reentrar en preparación");
+        let borrow = buffer.borrow();
+        let entries = borrow.entries();
+        assert_eq!(
+            entries.len(),
+            1,
+            "reentrar con PrepEnter conserva el diagnóstico previo"
+        );
+        assert_eq!(
+            entries[0].kind,
+            LogEntryKind::Load,
+            "el tipo de entrada se conserva al reentrar con PrepEnter"
+        );
+    }
+}
