@@ -5,7 +5,7 @@ status: in_progress
 master: ../MASTER.md
 fuentes:
   - ../../docs/PROBLEMAS_Y_SOLUCIONES.md
-issues: 5 desglosados en archivos propios (G0-01 a G0-05)
+issues: 6 desglosados en archivos propios (G0-01 a G0-06)
 ---
 
 # G0 · Convergencia main/develop
@@ -51,6 +51,7 @@ Verificado el 2026-11-26 sobre el checkout local (`feat/gitignore-plans-local`):
 | G0-03 | Línea base de calidad: clippy y fmt medidos sobre main convergada | G0-01 | S | todo |
 | G0-04 | Puesta en verde de origin/develop (fmt, clippy, determinismo) | G0-01 | M | done |
 | G0-05 | Rescate tras la revisión del PR #10 (test del error de colocación y correcciones documentales) | G0-04 | M | done |
+| G0-06 | Rescate 2 tras la segunda revisión del PR #10 (test t6, rutas de fuentes, notas del PR) | G0-05 | M | done |
 
 `G0-04` nació de la medición de G0-01: develop llegó rojo en las tres puertas
 (notas en `g0-01-notas.md`), así que el PR a main espera a tener develop verde.
@@ -58,6 +59,12 @@ Verificado el 2026-11-26 sobre el checkout local (`feat/gitignore-plans-local`):
 error de `Msg::PrepPlace` y correcciones documentales; el rescate se trabaja en
 el worktree `wt-g0-fix`, nunca sobre el checkout personal (que quedó cambiado de
 rama durante G0-04).
+
+`G0-06` nació de la segunda revisión del PR #10 (veredicto `Request changes`):
+el revisor pidió endurecer el test t6, corregir rutas de `fuentes` y notas,
+alinear las notas de G0-04 y verificar que `start_simulation` no sobrescriba
+`log_buffer` ni que `Msg::PrepEnter` lo limpie. Se documenta en
+`g0-06-rescate-revision-2.md` y se cierra con el status `done`.
 
 ### Orden y dependencias
 

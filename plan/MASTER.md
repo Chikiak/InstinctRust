@@ -6,7 +6,7 @@ fuentes:
   - ../docs/enunciado.md
   - ../docs/PROBLEMAS_Y_SOLUCIONES.md
   - ../docs/ambiguedades.md
-issues: 15 desglosados en archivos propios (G0-01…G3-02, más G0-04 y G0-05)
+issues: 16 desglosados en archivos propios (G0-01…G3-02, más G0-04, G0-05 y G0-06)
 ---
 
 # InstinctRust — Plan general (ciclo 2026-11-26)
@@ -68,7 +68,7 @@ G4 (patrones) — pospuesta; solo si G2/G3 la exigen, un patrón por issue
 
 | Fase | Título | Issues | Depende de |
 |------|--------|--------|------------|
-| G0 | Convergencia main/develop | G0-01…G0-05 | — |
+| G0 | Convergencia main/develop | G0-01…G0-06 | — |
 | G1 | Referencia publicable | G1-01…G1-05 | G0 |
 | G2 | Conformidad con el enunciado | G2-01…G2-03 | G1 |
 | G3 | Endurecimiento selectivo | G3-01…G3-02 | G2 |
@@ -77,3 +77,6 @@ G4 (patrones) — pospuesta; solo si G2/G3 la exigen, un patrón por issue
 
 - 2026-11-27: el trasvase de ramas durante G0-04 perdió este archivo y las carpetas G1–G3 (restaurados
   en el PR de G0-05); se añade G0-05 (rescate tras revisión del PR #10) y la decisión 7 sobre fail-fast.
+- 2026-11-28: se añade G0-06 (rescate 2 tras la segunda revisión del PR #10: test t6 endurecido, rutas de
+  fuentes y notas alineadas, `start_simulation` reutiliza `log_buffer` y `Msg::PrepEnter` no lo limpia) y
+  se cierra con status `done`.
