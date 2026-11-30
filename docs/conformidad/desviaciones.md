@@ -1,0 +1,56 @@
+# Inventario de desviaciones y fallos preexistentes — F7-01
+
+Este inventario consolida todas las desviaciones y fallos conocidos sobre la
+base real (commit `19dc2b3`, origen `origin/main`). Cada entrada está
+asignada a **F7-02** (conformidad del lenguaje, recursos y diagnósticos) o a
+**F7-03** (conformidad del mundo, ciclo de turnos y aplicación). Ninguna se
+oculta ni se borra por preexistir.
+
+## Origen de las entradas
+
+- `examples/README.md` · sección "## Desviaciones frente al enunciado"
+- `docs/ambiguedades.md` · A1–A16 (decisiones tomadas, pendientes de confirmar)
+- Puertas de F7-01: `cargo test --workspace`, `cargo clippy ...`, `cargo fmt ...`, smoke
+- Lectura directa de fuentes del núcleo (`crates/instinct-core/src/`)
+
+## Desviaciones documentadas frente al enunciado (docs/instinct.md)
+
+| ID | Requisito (sección) | Qué dice el enunciado | Qué hace la implementación actual | Gravedad | Dueño | Justificación / nota |
+|----|---------------------|-----------------------|-----------------------------------|----------|-------|----------------------|
+| D-01 | §2.4 `wait` / AC8 (S07) | `wait(3)` "actúa en el 3" | `say("despierto")` se etiqueta `[tick 3]` durante la transición a tick 4; semántica de `wait` (duerme n-1, actúa en el n-ésimo) respestada | Baja | F7-03 | Documentado en examples/README.md; el kernel no se modifica en F7 |
+| D-02 | §2.4 `say` / AC8 (S44) | Pacer dice "paso" en el mismo tick que avanza | `move` consume el turno y `say` se ejecuta en el turno siguiente | Baja | F7-03 | Documentado en examples/README.md; el kernel no se modifica en F7 |
+| D-03 | §3.3 mapa con carácter desconocido (S53) | "el mapa se rechaza" con mensaje del char y la línea | El mapa `unknown_char.map` se conserva; la casilla `X` se resuelve al primer terreno; el diagnóstico sale dos veces (carga y construcción del mundo) | Media | F7-02 | Ambigüedad abierta: ¿"se rechaza" = abortar carga o descartar casilla? Deferido a F7 |
+
+## Fallos preexistentes de las puertas globales (estado en la base real)
+
+| ID | Puerta | Comando | Resultado | Dueño | Nota |
+|----|--------|---------|-----------|-------|------|
+| P-01 | `cargo test --workspace` | todas las suites | **exit 0**; ~445 tests pasan, 0 fallos | — | Base verde; ningún fallo preexistente |
+| P-02 | `cargo clippy --workspace --all-targets -- -D warnings` | todas las crates | **exit 0**; sin advertencias | — | Base verde |
+| P-03 | `cargo fmt --all --check` | todo el workspace | **exit 0**; sin diferencias de formato | — | Base verde |
+| P-04 | smoke (`run --root examples --map "Plain with rocks" --place Dwarf@1,1 --ticks 5`) | CLI | **exit 0**; salida esperada | — | Base verde |
+
+**Conclusión:** en la base real no hay fallos preexistentes en las puertas globales. Las desviaciones D-01..D-03 son de comportamiento documentado, no fallos de puerta.
+
+## Ambigüedades sin contrato (pregunta humana explícita)
+
+| ID | Tema (ambigüedad) | Decisión tomada en la implementación | Alternativa considerada | Confirmar con |
+|----|-------------------|--------------------------------------|-------------------------|---------------|
+| Q-01 | A1 — Orden de lectura dentro de una carpeta | Alfabético; define cuál es el "primer terreno" | Fecha de modificación | Profesores |
+| Q-02 | A15 — Empate en "más cercano" a misma distancia | Primero del recorrido fijo (id ascendente / filas-columnas ascendentes) | Orden aleatorio o por semilla | Profesores |
+| Q-03 | S53 / 3.3 — Mapa con carácter desconocido | Conserva el mapa, descarta la casilla inválida, diagnóstico dos veces | Rechazar/abortar la carga del mapa | Profesores |
+
+## Asignación funcional a los issues hermanos
+
+| Entrada | Dueño | Bloque del issue hermano |
+|---------|-------|--------------------------|
+| D-01 (`wait` etiquetado) | F7-03 | Ciclo de turnos (sección 3) |
+| D-02 (`say` no consume turno junto a movimiento) | F7-03 | Ciclo de turnos (sección 3) |
+| D-03 (mapa char desconocido) | F7-02 | Recursos y diagnósticos (sección 2) |
+| Q-01, Q-02, Q-03 (ambigüedades) | F7-02 / F7-03 | Pendiente de respuesta humana; no se inventa contrato |
+
+## Criterios de salida aplicables a este inventario
+
+- Cada desviación queda asignada a F7-02 o F7-03 (hecho arriba).
+- Cada ambigüedad sin contrato queda como pregunta humana explícita (Q-01..Q-03).
+- Ninguna desviación se corrige en F7-01; solo se registra y asigna.
