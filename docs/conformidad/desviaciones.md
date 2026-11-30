@@ -23,12 +23,14 @@ oculta ni se borra por preexistir.
 
 ## Fallos preexistentes de las puertas globales (estado en la base real)
 
-| ID | Puerta | Comando | Resultado | Dueño | Nota |
-|----|--------|---------|-----------|-------|------|
-| P-01 | `cargo test --workspace` | todas las suites | **exit 0**; ~445 tests pasan, 0 fallos | — | Base verde; ningún fallo preexistente |
-| P-02 | `cargo clippy --workspace --all-targets -- -D warnings` | todas las crates | **exit 0**; sin advertencias | — | Base verde |
-| P-03 | `cargo fmt --all --check` | todo el workspace | **exit 0**; sin diferencias de formato | — | Base verde |
-| P-04 | smoke (`run --root examples --map "Plain with rocks" --place Dwarf@1,1 --ticks 5`) | CLI | **exit 0**; salida esperada | — | Base verde |
+| ID | Puerta | Comando | Resultado (salida real, rama `feat/f7-01-linea-base-matriz`) | Dueño | Nota |
+|----|--------|---------|-------------------------------------------------------------|-------|------|
+| P-01 | `cargo test --workspace` | todas las suites | **exit 0**; 463 tests pasan, 0 fallados, 0 ignorados; 36 suites/binarios (instinct-core, instinct-cli, instinct-gui). Todas las suites reportan `test result: ok`. | — | Base verde; ningún fallo preexistente |
+| P-02 | `cargo clippy --workspace --all-targets -- -D warnings` | todas las crates | **exit 0**; sin advertencias. Última línea: `Finished dev profile [unoptimized + debuginfo] target(s)`. | — | Base verde |
+| P-03 | `cargo fmt --all --check` | todo el workspace | **exit 0**; sin diferencias de formato (salida vacía). | — | Véase nota de fmt más abajo |
+| P-04 | smoke (`run --root examples --map "Plain with rocks" --place Dwarf@1,1 --ticks 5`) | CLI | **exit 0**; pinta ticks 0..5 con el enano en (1,1) sobre el mapa `Plain with rocks` (salida completa en `/tmp/opencode/smoke.log` de la sesión de corrección). | — | Base verde |
+
+**Nota sobre fmt (P-03):** `examples/README.md:1702` cita un fallo preexistente de fmt en `crates/instinct-gui/src/ui/mod.rs` (447 líneas). La medición real en esta rama da **exit 0, limpio**: `cargo fmt --all --check` no reporta diferencias en ningún archivo, incluido `ui/mod.rs`. Ese fallo preexistente **no es reproducible** aquí (o ya fue corregido en una rama anterior); la afirmación de `examples/README.md:1702` es por tanto inexacta frente al estado real y se mantiene citada solo como referencia histórica, no como estado vigente.
 
 **Conclusión:** en la base real no hay fallos preexistentes en las puertas globales. Las desviaciones D-01..D-03 son de comportamiento documentado, no fallos de puerta.
 
