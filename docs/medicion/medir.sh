@@ -104,7 +104,7 @@ scenario() {
   local tps=0
   if [ "$t_mean" -gt 0 ]; then tps=$(( ticks * 1000000000 / t_mean )); fi
 
-  printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' \
+  printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' \
     "$name" "$map" "$ticks" "${places[*]}" "$REPS" \
     "$t_mean" "$t_min" "$t_max" "$t_p50" "$t_p90" "$tps" \
     "$m_mean" "$m_min" "$m_max" "$m_p50" "$m_p90" \
@@ -112,7 +112,7 @@ scenario() {
 }
 
 # ----- cabecera -----
-printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' \
+printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' \
   "scenario" "map" "ticks" "places" "reps" \
   "t_mean_ns" "t_min_ns" "t_max_ns" "t_p50_ns" "t_p90_ns" "tps_approx" \
   "m_mean_kB" "m_min_kB" "m_max_kB" "m_p50_kB" "m_p90_kB" \
