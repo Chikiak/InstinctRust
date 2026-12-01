@@ -170,5 +170,5 @@ Total afirmaciones normativas inventariadas: 95 (M-01 a M-95). Recuento: 92 `cov
 
 - **not_applicable**: no se usa ninguna fila; la fase F7 exige que `not_applicable` justifiquese y nunca sirva para omitir requisitos.
 - **Pregunta humana abierta (A15, §2.6 / M-57):** en empate de "más cercano" a misma distancia, ¿gana el primero del recorrido fijo (criaturas por id ascendente, objetos por filas/columnas ascendentes) o un orden aleatorio/por semilla? Documentado en `docs/ambiguedades.md` A15; la implementación actual usa recorrido fijo estable.
-- **Pregunta humana abierta (S53 / 3.3, M-82):** "se rechaza" para un mapa con carácter desconocido — ¿significa abortar la carga del mapa o solo descartar la casilla inválida? Deferido a F7; comportamiento actual = conserva el mapa y emite diagnóstico dos veces.
+- **Pregunta humana abierta (S53 / 3.3, M-82):** "se rechaza" para un mapa con carácter desconocido — ¿significa abortar la carga del mapa o solo descartar la casilla inválida? Deferido a F7; comportamiento actual = conserva el mapa, resuelve la casilla al primer terreno y emite el diagnóstico una vez al cargar.
 - **Pregunta humana abierta (A1, §2.2 / orden de lectura dentro de carpeta):** alfabético vs fecha de modificación para definir el "primer terreno". Documentado en `docs/ambiguedades.md` A1.

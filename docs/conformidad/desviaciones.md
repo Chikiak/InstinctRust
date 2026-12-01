@@ -40,7 +40,7 @@ oculta ni se borra por preexistir.
 |----|-------------------|--------------------------------------|-------------------------|---------------|
 | Q-01 | A1 — Orden de lectura dentro de una carpeta | Alfabético; define cuál es el "primer terreno" | Fecha de modificación | Profesores |
 | Q-02 | A15 — Empate en "más cercano" a misma distancia | Primero del recorrido fijo (id ascendente / filas-columnas ascendentes) | Orden aleatorio o por semilla | Profesores |
-| Q-03 | S53 / 3.3 — Mapa con carácter desconocido | Conserva el mapa, descarta la casilla inválida, diagnóstico dos veces | Rechazar/abortar la carga del mapa | Profesores |
+| Q-03 | S53 / 3.3 — Mapa con carácter desconocido | Conserva el mapa, descarta la casilla inválida, diagnóstico una vez al cargar | Rechazar/abortar la carga del mapa | Profesores |
 
 ## Asignación funcional a los issues hermanos
 

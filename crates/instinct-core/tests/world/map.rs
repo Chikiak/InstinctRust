@@ -1,4 +1,5 @@
-//! Map drawing tests: test_draw_example_map, test_unknown_character_generates_diagnostic.
+//! Map drawing tests: test_draw_example_map,
+//! test_unknown_character_not_duplicated_in_from_map.
 //! Bodies copied verbatim from tests/world_tests.rs; no Spanish comments here.
 
 use super::common::*;

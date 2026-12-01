@@ -23,8 +23,8 @@ fn unknown_char_reports_and_loads() {
         "Valid@2,2",
     ]);
     assert_eq!(code, 0, "UnknownChar debe salir 0, stderr: {stderr}");
-    // El diagnostico nombra el caracter y la linea de su fila (sale al cargar
-    // el mapa y otra al construir el mundo).
+    // El diagnostico nombra el caracter y la linea de su fila (se emite una
+    // vez al cargar el mapa).
     assert!(
         stderr.contains("unknown character in the map: 'X'"),
         "stderr debe nombrar el caracter desconocido, got: {stderr}"

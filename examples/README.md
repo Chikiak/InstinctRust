@@ -2509,8 +2509,9 @@ cargo test -p instinct-core --test bank
   al primer terreno (hierba) y el diagnóstico `unknown character in the map: 'X'`
   sale una vez (al cargar el mapa), nombrando el carácter y la línea (`unknown_char.map:5`). Este es un cambio de
   comportamiento respecto al enunciado, documentado como desviación y deferido a
-  F7; el cargador y el constructor del mundo no se modifican en esta fase.
-  Archivo que lo evidencia: `examples/traps/maps/unknown_char.map`. Ambigüedad a
+  F7; el cargador ya emitía el diagnóstico una vez y el constructor del mundo se
+  ajustó para no duplicarlo. Archivo que lo evidencia:
+  `examples/traps/maps/unknown_char.map`. Ambigüedad a
   confirmar con los profesores (supuesto 4 del maestro): si «se rechaza» significa
   abortar la carga del mapa o solo descartar la casilla inválida.
 - **Raíz del banco `examples/` frente a `bank/`**: el enunciado de la fase
