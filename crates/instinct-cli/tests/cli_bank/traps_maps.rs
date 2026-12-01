@@ -44,6 +44,42 @@ fn unknown_char_reports_and_loads() {
     );
 }
 
+// D-03 / M-82 (F7-02): el mapa con caracter desconocido emite UN SOLO
+// diagnostico que nombra el caracter y la linea. Antes de la correccion se
+// emitia dos veces: una al cargar el mapa (resources::map::load_map) y otra al
+// construir el mundo (world::World::from_map). Q-03 sigue abierta
+// ("se rechaza" = abortar carga o descartar casilla); no se inventa el
+// contrato, solo se elimina el duplicado inequívocamente incorrecto.
+#[test]
+fn unknown_char_reports_once_not_twice() {
+    let root = super::traps_dir();
+    let (code, _stdout, stderr) = run_cli(&[
+        "run",
+        "--root",
+        &root,
+        "--map",
+        "UnknownChar",
+        "--seed",
+        "1",
+        "--ticks",
+        "2",
+        "--every",
+        "1",
+        "--place",
+        "Valid@2,2",
+    ]);
+    assert_eq!(code, 0, "UnknownChar debe salir 0, stderr: {stderr}");
+    let n = stderr
+        .lines()
+        .filter(|line| line.contains("unknown character in the map: 'X'"))
+        .count();
+    assert_eq!(
+        n,
+        1,
+        "el diagnostico del caracter desconocido debe aparecer exactamente una vez (sin duplicar en la construccion del mundo), apariciones: {n}, stderr: {stderr}"
+    );
+}
+
 // AC10: el mapa con fila dispareja produce un diagnostico con la linea de la
 // fila que no cuadra.
 #[test]

@@ -23,8 +23,14 @@ fn test_draw_example_map() {
     assert_eq!(lines[1], "...##...............");
 }
 
+// D-03 / M-82 (F7-02): el diagnostico de caracter desconocido se emite una
+// sola vez, al cargar el mapa (resources::map::load_map). Al construir el
+// mundo con `from_map` no se duplica: la casilla invalida se resuelve al
+// primer terreno y `from_map` no agrega diagnostico alguno.
+// (Q-03 sigue abierta: "se rechaza" = abortar carga o descartar casilla; no
+// se inventa ese contrato, solo se elimina el duplicado inequivoco.)
 #[test]
-fn test_unknown_character_generates_diagnostic() {
+fn test_unknown_character_not_duplicated_in_from_map() {
     let map = Map {
         name: "Rare".to_string(),
         rows: vec!["....x....".chars().collect()],
@@ -33,11 +39,14 @@ fn test_unknown_character_generates_diagnostic() {
     let objects = vec![object_rock()];
     let world = World::from_map(&map, &terrains, &objects);
     assert!(
-        world
-            .diagnostics
-            .iter()
-            .any(|d| d.line == 2 && d.message.contains('x')),
-        "{:?}",
+        world.diagnostics.is_empty(),
+        "from_map no debe duplicar el diagnostico de caracter desconocido, got: {:?}",
         world.diagnostics
     );
+    // La casilla 'x' no coincide con terreno ni objeto: se resuelve al primer
+    // terreno (grass) y queda como celda vacia.
+    let drawing = world.draw().unwrap();
+    let lines: Vec<&str> = drawing.lines().collect();
+    assert_eq!(lines.len(), 1);
+    assert_eq!(lines[0], ".........");
 }
