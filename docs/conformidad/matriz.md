@@ -132,7 +132,7 @@ Una fila por **afirmación normativa** de las secciones 2.1–4.1 de `docs/insti
 ### 3.3 Los mapas
 
 | M-81 | Mapa: primera línea nombre, siguientes filas de casillas mismo largo; cada char es el de un terreno u objeto (objeto sobre el primer terreno declarado) | §3.3 | `plain.map` (nombre "Plain with rocks") | `resources::map::test_load_map_example` | covered | — |
-| M-82 | Char no declarado por ningún terreno/objeto → mapa rechazado con mensaje del char y la línea; la aplicación sigue con los demás | §3.3 | `unknown_char.map` | **deviation** | S53 / 3.3: el mapa se conserva, la casilla X se resuelve al primer terreno, diagnóstico dos veces (carga y construcción del mundo); deferido a F7; ambigüedad A: "se rechaza" = abortar carga o descartar casilla |
+| M-82 | Char no declarado por ningún terreno/objeto → mapa rechazado con mensaje del char y la línea; la aplicación sigue con los demás | §3.3 | `unknown_char.map` | **deviation** | S53 / 3.3: el mapa se conserva, la casilla X se resuelve al primer terreno; el diagnostico se emite una sola vez al cargar (ya no se duplica al construir el mundo, corregido en F7-02 D-03); Q-03 sigue vigente: "se rechaza" = abortar carga o descartar casilla, sin respuesta humana aun |
 | M-83 | Fila irregular (ancho distinto) → diagnóstico con línea, se salta al cargar | §3.3 | `ragged.map` | `cli_bank::traps_maps::ragged_row_reports_line` | covered | — |
 
 ### 3.4 Reglas de la simulación
