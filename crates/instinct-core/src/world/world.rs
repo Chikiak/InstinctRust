@@ -66,8 +66,10 @@ pub struct World {
 
 impl World {
     /// Builds a world from a loaded map and the catalogs.
-    /// Characters that do not match any terrain or object produce a diagnostic;
-    /// the terrain below a cell with an object is the first loaded terrain.
+    /// Characters that do not match any terrain or object are resolved to the
+    /// first loaded terrain (their diagnostic is emitted when the map is
+    /// loaded, not here). The terrain below a cell with an object is the first
+    /// loaded terrain.
     pub fn from_map(map: &Map, terrains: &[Terrain], objects: &[Object]) -> Self {
         let mut diagnostics: Vec<Diagnostic> = Vec::new();
 
@@ -106,7 +108,7 @@ impl World {
         let mut terrain: Vec<Vec<usize>> = Vec::with_capacity(rows);
         let mut content: Vec<Vec<CellContent>> = Vec::with_capacity(rows);
 
-        for (row_idx, row) in map.rows.iter().enumerate() {
+        for row in map.rows.iter() {
             let mut row_terrain: Vec<usize> = Vec::with_capacity(columns);
             let mut row_content: Vec<CellContent> = Vec::with_capacity(columns);
             for c in row.iter() {
@@ -124,11 +126,10 @@ impl World {
                         row_content.push(CellContent::Empty);
                     }
                     None => {
-                        diagnostics.push(Diagnostic::new(
-                            map.name.as_str(),
-                            row_idx + 2,
-                            format!("unknown character in the map: '{c}'"),
-                        ));
+                        // El diagnostico de caracter desconocido ya se emitio
+                        // al cargar el mapa (resources::map::load_map); no se
+                        // duplica aqui al construir el mundo (D-03 / M-82).
+                        // La casilla se resuelve al primer terreno.
                         row_terrain.push(first_terrain);
                         row_content.push(CellContent::Empty);
                     }

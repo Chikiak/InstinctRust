@@ -19,7 +19,7 @@ oculta ni se borra por preexistir.
 |----|---------------------|-----------------------|-----------------------------------|----------|-------|----------------------|
 | D-01 | §2.4 `wait` / AC8 (S07) | `wait(3)` "actúa en el 3" | `say("despierto")` se etiqueta `[tick 3]` durante la transición a tick 4; semántica de `wait` (duerme n-1, actúa en el n-ésimo) respestada | Baja | F7-03 | Documentado en examples/README.md; el kernel no se modifica en F7 |
 | D-02 | §2.4 `say` / AC8 (S44) | Pacer dice "paso" en el mismo tick que avanza | `move` consume el turno y `say` se ejecuta en el turno siguiente | Baja | F7-03 | Documentado en examples/README.md; el kernel no se modifica en F7 |
-| D-03 | §3.3 mapa con carácter desconocido (S53) | "el mapa se rechaza" con mensaje del char y la línea | El mapa `unknown_char.map` se conserva; la casilla `X` se resuelve al primer terreno; el diagnóstico sale dos veces (carga y construcción del mundo) | Media | F7-02 | Ambigüedad abierta: ¿"se rechaza" = abortar carga o descartar casilla? Deferido a F7 |
+| D-03 | §3.3 mapa con carácter desconocido (S53) | "el mapa se rechaza" con mensaje del char y la línea | El mapa `unknown_char.map` se conserva; la casilla `X` se resuelve al primer terreno; el diagnóstico se emite una sola vez al cargar (F7-02 eliminó el duplicado en `World::from_map`); Q-03 sigue abierta: ¿"se rechaza" = abortar carga o descartar casilla? Sin respuesta humana, no se inventa el contrato | Media | F7-02 | Corregido el duplicado inequívoco; el contrato de "rechazar" queda como pregunta humana Q-03 |
 
 ## Fallos preexistentes de las puertas globales (estado en la base real)
 
@@ -40,7 +40,7 @@ oculta ni se borra por preexistir.
 |----|-------------------|--------------------------------------|-------------------------|---------------|
 | Q-01 | A1 — Orden de lectura dentro de una carpeta | Alfabético; define cuál es el "primer terreno" | Fecha de modificación | Profesores |
 | Q-02 | A15 — Empate en "más cercano" a misma distancia | Primero del recorrido fijo (id ascendente / filas-columnas ascendentes) | Orden aleatorio o por semilla | Profesores |
-| Q-03 | S53 / 3.3 — Mapa con carácter desconocido | Conserva el mapa, descarta la casilla inválida, diagnóstico dos veces | Rechazar/abortar la carga del mapa | Profesores |
+| Q-03 | S53 / 3.3 — Mapa con carácter desconocido | Conserva el mapa, descarta la casilla inválida, diagnóstico una vez al cargar | Rechazar/abortar la carga del mapa | Profesores |
 
 ## Asignación funcional a los issues hermanos
 

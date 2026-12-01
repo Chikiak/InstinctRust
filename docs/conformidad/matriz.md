@@ -132,7 +132,7 @@ Una fila por **afirmación normativa** de las secciones 2.1–4.1 de `docs/insti
 ### 3.3 Los mapas
 
 | M-81 | Mapa: primera línea nombre, siguientes filas de casillas mismo largo; cada char es el de un terreno u objeto (objeto sobre el primer terreno declarado) | §3.3 | `plain.map` (nombre "Plain with rocks") | `resources::map::test_load_map_example` | covered | — |
-| M-82 | Char no declarado por ningún terreno/objeto → mapa rechazado con mensaje del char y la línea; la aplicación sigue con los demás | §3.3 | `unknown_char.map` | **deviation** | S53 / 3.3: el mapa se conserva, la casilla X se resuelve al primer terreno, diagnóstico dos veces (carga y construcción del mundo); deferido a F7; ambigüedad A: "se rechaza" = abortar carga o descartar casilla |
+| M-82 | Char no declarado por ningún terreno/objeto → mapa rechazado con mensaje del char y la línea; la aplicación sigue con los demás | §3.3 | `unknown_char.map` | **deviation** | S53 / 3.3: el mapa se conserva, la casilla X se resuelve al primer terreno; el diagnostico se emite una sola vez al cargar (ya no se duplica al construir el mundo, corregido en F7-02 D-03); Q-03 sigue vigente: "se rechaza" = abortar carga o descartar casilla, sin respuesta humana aun |
 | M-83 | Fila irregular (ancho distinto) → diagnóstico con línea, se salta al cargar | §3.3 | `ragged.map` | `cli_bank::traps_maps::ragged_row_reports_line` | covered | — |
 
 ### 3.4 Reglas de la simulación
@@ -170,5 +170,5 @@ Total afirmaciones normativas inventariadas: 95 (M-01 a M-95). Recuento: 92 `cov
 
 - **not_applicable**: no se usa ninguna fila; la fase F7 exige que `not_applicable` justifiquese y nunca sirva para omitir requisitos.
 - **Pregunta humana abierta (A15, §2.6 / M-57):** en empate de "más cercano" a misma distancia, ¿gana el primero del recorrido fijo (criaturas por id ascendente, objetos por filas/columnas ascendentes) o un orden aleatorio/por semilla? Documentado en `docs/ambiguedades.md` A15; la implementación actual usa recorrido fijo estable.
-- **Pregunta humana abierta (S53 / 3.3, M-82):** "se rechaza" para un mapa con carácter desconocido — ¿significa abortar la carga del mapa o solo descartar la casilla inválida? Deferido a F7; comportamiento actual = conserva el mapa y emite diagnóstico dos veces.
+- **Pregunta humana abierta (S53 / 3.3, M-82):** "se rechaza" para un mapa con carácter desconocido — ¿significa abortar la carga del mapa o solo descartar la casilla inválida? Deferido a F7; comportamiento actual = conserva el mapa, resuelve la casilla al primer terreno y emite el diagnóstico una vez al cargar.
 - **Pregunta humana abierta (A1, §2.2 / orden de lectura dentro de carpeta):** alfabético vs fecha de modificación para definir el "primer terreno". Documentado en `docs/ambiguedades.md` A1.
