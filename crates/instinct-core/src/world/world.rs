@@ -66,8 +66,10 @@ pub struct World {
 
 impl World {
     /// Builds a world from a loaded map and the catalogs.
-    /// Characters that do not match any terrain or object produce a diagnostic;
-    /// the terrain below a cell with an object is the first loaded terrain.
+    /// Characters that do not match any terrain or object are resolved to the
+    /// first loaded terrain (their diagnostic is emitted when the map is
+    /// loaded, not here). The terrain below a cell with an object is the first
+    /// loaded terrain.
     pub fn from_map(map: &Map, terrains: &[Terrain], objects: &[Object]) -> Self {
         let mut diagnostics: Vec<Diagnostic> = Vec::new();
 

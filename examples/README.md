@@ -2275,7 +2275,7 @@ examples/traps/creatures/wrong_arity.ins:7: action 'roar' expects 1 arguments, g
 ```
 La criatura válida simula en (2,2) en todos los ticks. Test: `cli_bank::traps::load_traps_root_keeps_valid_creature`.
 
-### S48 — Mapa con carácter desconocido: diagnóstico con carácter y línea, aparece dos veces, simula (`unknown_char.map`)
+### S48 — Mapa con carácter desconocido: diagnóstico con carácter y línea, aparece una vez, simula (`unknown_char.map`)
 
 Regla: 2.8/3.3 un carácter no válido en el mapa se diagnostica pero no rechaza el mapa; la casilla se resuelve al primer terreno.
 Archivos: `examples/traps/maps/unknown_char.map`, `examples/traps/creatures/valid.ins`
@@ -2305,7 +2305,7 @@ Resultado esperado (salida 0):
 .........
 .........
 ```
-y en stderr el diagnóstico del carácter aparece dos veces (una al cargar el mapa y otra al construir el mundo), entre los diagnósticos del resto de recursos de `examples/traps/`:
+y en stderr el diagnóstico del carácter aparece una vez (al cargar el mapa), entre los diagnósticos del resto de recursos de `examples/traps/`:
 ```
 examples/traps/terrains/bad.te:1: 'regen' must be greater than or equal to 0, got -1
 examples/traps/objects/bad.ob:1: 'resource_max' must be greater than 0, got -3
@@ -2414,7 +2414,7 @@ Test: `bank::traps::load_traps_resources_tolerates_invalid_creatures`.
 
 ### S53 — Desviación 3.3: mapa con carácter desconocido no se rechaza
 
-Véase "## Desviaciones frente al enunciado", entrada **S53 / 3.3**. El mapa `examples/traps/maps/unknown_char.map` se conserva, emite diagnóstico con carácter y línea (dos veces: carga y construcción del mundo) y sigue simulando.
+Véase "## Desviaciones frente al enunciado", entrada **S53 / 3.3**. El mapa `examples/traps/maps/unknown_char.map` se conserva, emite diagnóstico con carácter y línea (una vez: al cargar el mapa) y sigue simulando.
 Comando:
 ```sh
 cargo test -p instinct-cli --test cli_bank traps_maps::unknown_char_reports_and_loads
@@ -2475,7 +2475,7 @@ La criatura válida sigue disponible y simulando en (2,2). Test: `bank::traps::l
 
 - `crates/instinct-cli/tests/cli_bank/roars.rs` — rugidos (`roar`), `say` sin consumo de turno y oyente de rugidos lee el último al tick siguiente (S42-S44).
 - `crates/instinct-cli/tests/cli_bank/traps.rs` — `check` rechaza trampas con `archivo:línea: mensaje`, acepta la válida y carga de `examples/traps/` conserva la válida (S45-S47, S55).
-- `crates/instinct-cli/tests/cli_bank/traps_maps.rs` — mapa con carácter desconocido diagnostica carácter y línea dos veces; fila irregular diagnostica su línea (S48-S49, S53).
+- `crates/instinct-cli/tests/cli_bank/traps_maps.rs` — mapa con carácter desconocido diagnostica carácter y línea una vez; fila irregular diagnostica su línea (S48-S49, S53).
 - `crates/instinct-core/tests/bank/roars.rs` — una criatura no oye su propio rugido y un rugido fuera de visión no se oye (S50-S51).
 - `crates/instinct-core/tests/bank/traps.rs` — el banco de recursos tolera trampas: conserva la válida, descarta inválidas y emite diagnósticos (S52).
 
@@ -2507,8 +2507,7 @@ cargo test -p instinct-core --test bank
   terreno ni objeto declara «se rechaza». La referencia lo conserva: el mapa
   `examples/traps/maps/unknown_char.map` se simula, la casilla con `X` se resuelve
   al primer terreno (hierba) y el diagnóstico `unknown character in the map: 'X'`
-  sale dos veces (una al cargar el mapa y otra al construir el mundo), ambas
-  nombrando el carácter y la línea (`unknown_char.map:5`). Este es un cambio de
+  sale una vez (al cargar el mapa), nombrando el carácter y la línea (`unknown_char.map:5`). Este es un cambio de
   comportamiento respecto al enunciado, documentado como desviación y deferido a
   F7; el cargador y el constructor del mundo no se modifican en esta fase.
   Archivo que lo evidencia: `examples/traps/maps/unknown_char.map`. Ambigüedad a
